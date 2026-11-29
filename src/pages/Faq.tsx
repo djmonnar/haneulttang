@@ -1,4 +1,5 @@
 import { CalendarCheck, Clock3, ExternalLink, MapPin, Phone } from 'lucide-react'
+import KeepPhone from '../components/KeepPhone'
 import PageHero from '../components/PageHero'
 import { faqItems } from '../data/faqs'
 import { store } from '../data/store'
@@ -105,7 +106,7 @@ export default function Faq() {
                 </summary>
                 <div className="faq-item__answer">
                   <span aria-hidden="true">A</span>
-                  <p>{item.answer}</p>
+                  <p><KeepPhone text={item.answer} /></p>
                 </div>
               </details>
             ))}

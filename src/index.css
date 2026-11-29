@@ -26,7 +26,11 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 0; background: var(--cream); color: var(--charcoal); line-height: 1.7; }
+/*
+  한글은 낱말 사이에서만 줄을 바꾼다(keep-all) — 「전화 문/의」처럼 낱말 가운데서 끊기지 않게.
+  칸보다 긴 낱말(주소·URL)만 넘칠 때 끊는다(break-word).
+*/
+body { margin: 0; min-width: 0; background: var(--cream); color: var(--charcoal); line-height: 1.7; word-break: keep-all; overflow-wrap: break-word; }
 body.nav-open { overflow: hidden; }
 button, input, textarea, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -50,6 +54,14 @@ main { min-height: 70vh; }
 /* 줄맞춤 — 제목은 줄 길이 균형(balance), 본문은 외톨이 단어 방지(pretty) */
 h1, h2, h3, h4, blockquote { text-wrap: balance; }
 p { text-wrap: pretty; }
+/*
+  버튼·짧은 링크 글자는 한 줄로. 자리가 모자라면 글자가 아니라 버튼째 다음 줄로 내려간다
+  (버튼 줄은 flex-wrap 이거나 글자 크기(em)에 맞춘 칸이라, 휴대폰 글자를 크게 해 둔 손님도 같다).
+*/
+.btn, .header__cta, .mobile-bar__item, .naver-map__link { white-space: nowrap; }
+.btn--full { white-space: normal; line-height: 1.35; text-align: center; }
+/* 전화번호는 하이픈에서 끊지 않는다 */
+.nobr, a[href^="tel:"] { white-space: nowrap; }
 
 /* 드래그 선택 색상 — 브랜드 골드 */
 ::selection { background: var(--gold); color: var(--deep-brown); }
@@ -277,7 +289,7 @@ p { text-wrap: pretty; }
 .location-home__info h2 { margin-top: 12px; font-family: var(--serif); font-size: 27px; }
 .location-home__info > p:nth-of-type(2) { margin-top: 7px; color: #8a8078; font-size: 13px; }
 .location-home__info dl { margin-top: 30px; }
-.location-home__info dl > div { display: grid; grid-template-columns: 110px 1fr; padding: 15px 0; border-top: 1px solid var(--line); }
+.location-home__info dl > div { display: grid; grid-template-columns: 8.5em 1fr; padding: 15px 0; border-top: 1px solid var(--line); font-size: 13px; }
 .location-home__info dt { display: flex; gap: 8px; color: var(--wine); font-size: 13px; font-weight: 750; }
 .location-home__info dd { color: #665c55; font-size: 13px; }
 .location-home__actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
@@ -392,7 +404,7 @@ p { text-wrap: pretty; }
 .location-page__panel h2 { margin-top: 10px; font-family: var(--serif); font-size: 28px; }
 .location-page__lot { margin-top: 7px; color: #8b817a; font-size: 13px; }
 .location-page__panel dl { margin-top: 27px; }
-.location-page__panel dl > div { display: grid; grid-template-columns: 105px 1fr; padding: 15px 0; border-top: 1px solid var(--line); }
+.location-page__panel dl > div { display: grid; grid-template-columns: 8em 1fr; padding: 15px 0; border-top: 1px solid var(--line); font-size: 13px; }
 .location-page__panel dt { display: flex; gap: 8px; color: var(--wine); font-size: 13px; font-weight: 750; }
 .location-page__panel dd { color: #655b54; font-size: 13px; }
 .location-page__note { margin-top: 20px; padding: 14px 16px; background: var(--cream); color: #645951; font-size: 13px; }
@@ -443,7 +455,7 @@ p { text-wrap: pretty; }
 .faq-page__heading > p:last-child { margin-top: 12px; color: #756b63; }
 .faq-list { border-top: 1px solid var(--deep-brown); }
 .faq-item { border-bottom: 1px solid var(--line); }
-.faq-item summary { display: grid; grid-template-columns: 100px 1fr 24px; align-items: center; gap: 18px; min-height: 84px; padding: 18px 4px; cursor: pointer; list-style: none; }
+.faq-item summary { display: grid; grid-template-columns: 6.25em 1fr 24px; align-items: center; gap: 18px; min-height: 84px; padding: 18px 4px; cursor: pointer; list-style: none; }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item__category { color: var(--wine); font-size: 12px; font-weight: 750; }
 .faq-item summary strong { font-family: var(--serif); font-size: 18px; font-weight: 600; }
@@ -486,7 +498,7 @@ p { text-wrap: pretty; }
 .form-done__note { color: #8a8078; font-size: 12px; }
 .news-list { border-top: 2px solid var(--deep-brown); }
 .news-item { border-bottom: 1px solid var(--line); }
-.news-item__head { display: grid; width: 100%; grid-template-columns: 90px 1fr 100px 24px; align-items: center; gap: 14px; border: 0; padding: 20px 10px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+.news-item__head { display: grid; width: 100%; grid-template-columns: 5.6em 1fr 6.25em 24px; align-items: center; gap: 14px; border: 0; padding: 20px 10px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
 .news-item__category { color: var(--wine); font-size: 12px; font-weight: 750; }
 .news-item__title { font-weight: 650; }
 .news-item__date { color: #8b8179; font-size: 12px; }
@@ -670,7 +682,7 @@ p { text-wrap: pretty; }
   .review-list { border: 0; border-radius: 0; overflow-x: auto; background: transparent; }
   .review-list blockquote { flex: 0 0 min(78vw, 300px); min-height: 160px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--ivory); scroll-snap-align: start; }
   .location-home__info { padding: 28px 20px; }
-  .location-home__info dl > div { grid-template-columns: 95px 1fr; }
+  .location-home__info dl > div { grid-template-columns: 7.3em 1fr; }
   .location-home__actions .btn { flex: 1 1 calc(50% - 5px); }
   .page-hero { padding: 122px 0 55px; }
   .page-hero__title { font-size: 34px; }
@@ -695,7 +707,7 @@ p { text-wrap: pretty; }
   .gift-card { grid-template-columns: 1fr; }
   .gift-card .img-frame { aspect-ratio: 4 / 3 !important; }
   .location-page__panel { padding: 28px 20px; }
-  .location-page__panel dl > div { grid-template-columns: 95px 1fr; }
+  .location-page__panel dl > div { grid-template-columns: 7.3em 1fr; }
   .location-page__actions .btn { flex: 1 1 calc(50% - 4px); }
   .map-embed, .map-embed--tall { min-height: 420px; }
   .naver-map__link { inset: auto 10px 10px auto; }
@@ -709,7 +721,7 @@ p { text-wrap: pretty; }
   .faq-summary__grid { grid-template-columns: 1fr; margin-top: 26px; }
   .faq-summary__grid > div, .faq-summary__grid > div:first-child, .faq-summary__grid > div:nth-child(3), .faq-summary__grid > div:nth-child(4) { padding: 17px 4px; border-top: 1px solid var(--line); border-left: 0; }
   .faq-summary__grid > div:first-child { border-top: 0; }
-  .faq-summary__actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .faq-summary__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10em), 1fr)); }
   .faq-item summary { grid-template-columns: 1fr 22px; gap: 12px; min-height: 76px; padding-block: 16px; }
   .faq-item__category { grid-column: 1 / -1; margin-bottom: -8px; }
   .faq-item summary strong { font-size: 16px; }
@@ -723,7 +735,7 @@ p { text-wrap: pretty; }
   .footer__links { grid-column: auto; flex-direction: column; }
   .footer__copy .container { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 12px; }
   .grid--2, .grid--3, .grid--4, .form__row--half { grid-template-columns: 1fr; }
-  .news-item__head { grid-template-columns: 70px 1fr 20px; }
+  .news-item__head { grid-template-columns: 4.4em 1fr 20px; }
   .news-item__date { display: none; }
   .news-item__body { padding: 8px 10px 22px; }
   .not-found__actions { flex-direction: column; }
