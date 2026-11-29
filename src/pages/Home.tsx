@@ -2,6 +2,7 @@ import { ArrowRight, CalendarCheck, MessageCircle, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import BusinessStatus from '../components/BusinessStatus'
 import HeroSlideshow from '../components/HeroSlideshow'
+import KeepPhone from '../components/KeepPhone'
 import NaverMap from '../components/NaverMap'
 import { homeFaqItems } from '../data/faqs'
 import { homeMeta } from '../data/seo'
@@ -119,7 +120,7 @@ export default function Home() {
                   <strong>{item.question}</strong>
                   <span className="faq-item__toggle" aria-hidden="true" />
                 </summary>
-                <div className="faq-item__answer"><span aria-hidden="true">A</span><p>{item.answer}</p></div>
+                <div className="faq-item__answer"><span aria-hidden="true">A</span><p><KeepPhone text={item.answer} /></p></div>
               </details>
             ))}
           </div>
