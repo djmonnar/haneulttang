@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CalendarCheck, Menu, Phone, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import BrandSeal from './BrandSeal'
 import { store } from '../data/store'
 
 const navItems = [
@@ -27,12 +26,14 @@ export default function Header() {
   return (
     <header className="header header--solid">
       <div className="container header__inner">
-        <Link to="/" className="header__logo" aria-label="백년가업 하늘땅 홈으로">
-          <BrandSeal className="header__seal" />
-          <span className="header__logo-text">
-            <span className="header__logo-top">백년가업</span>
-            <span className="header__logo-main">하늘땅</span>
-          </span>
+        <Link to="/" className="header__logo">
+          <img
+            className="header__logo-img"
+            src="/images/brand/logo-black.png"
+            alt="백년가업 하늘땅 숯불갈비"
+            width={1000}
+            height={121}
+          />
         </Link>
 
         <nav className="header__nav" aria-label="주 메뉴">
