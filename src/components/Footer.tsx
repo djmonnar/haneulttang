@@ -1,6 +1,5 @@
 import { Clock3, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import BrandSeal from './BrandSeal'
 import { store } from '../data/store'
 
 const corporateLinks = [
@@ -17,10 +16,14 @@ export default function Footer() {
       <div className="container footer__inner">
         <div className="footer__brand">
           <div className="footer__brand-row">
-            <BrandSeal className="footer__seal" />
-            <p className="footer__logo">
-              <span>백년가업</span> 하늘땅
-            </p>
+            <img
+              className="footer__logo-img"
+              src="/images/brand/logo-white.png"
+              alt="백년가업 하늘땅 숯불갈비"
+              width={1000}
+              height={121}
+              loading="lazy"
+            />
           </div>
           <p className="footer__slogan">{store.slogan}</p>
           {socialLinks.length > 0 && (
